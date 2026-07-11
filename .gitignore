@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.bin
+*.pt
+*.pth
+*.safetensors
+checkpoints/
+models/
+data/
+rendered_images/
+*_preds.json
+final_*.json
+*.log
+outputs/
+.DS_Store
