@@ -1,0 +1,57 @@
+# NeuroGround — base configuration (locked architecture parameters, PLAN.md §3.3)
+# Companion to the staged execution plan. Stage-specific flags override these.
+
+backbone:
+  model_path: /data/Projects/llava-tumor-baseline/Brain-VLMs/shared/models/llava-v1.5-7b
+  llm: vicuna-7b            # LLaVA-v1.5-7B decoder
+  hidden_size: 4096
+  vision_encoder: openai/clip-vit-large-patch14-336   # frozen; loads from HF cache offline
+  vision_tokens_per_image: 576
+  mm_projector: mlp2x_gelu  # reused from LLaVA-1.5-7B (1024 -> 4096)
+  freeze_vision_encoder: true
+  freeze_projector: true    # inherited from centralized init (program convention)
+
+lora:
+  r: 32
+  alpha: 64
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  dropout: 0.05
+
+data:
+  inventory: /data/Projects/llava-tumor-baseline/AutoRG-Brain/autorg_master_inventory_with_reports_and_labels.json
+  master_inventory: data/master_inventory.json
+  cohorts: [GLI, MEN, MET, WMH]
+  sequences: [t1n, t1c, t2w, t2f]     # T1, T1c, T2, FLAIR (fixed order)
+  seq_labels: {t1n: T1, t1c: T1c, t2w: T2, t2f: FLAIR}
+  num_slices: 3                       # default 3-5; ablation flag --num-slices (up to 30-60 later)
+  image_size: 336
+  intensity_clip_pct: [1, 99]
+
+# --- swappable architecture axes (Phase 1 ablation, PLAN.md §6) ---
+architecture:
+  aggregation: sliceformer            # {sliceformer, mean_pool, attn_pool}
+  fusion: late                        # {late, early(Conv2d 4->3)}  -- 'late'+pool = 576 tokens (Phase 0 GO)
+  burden_head: true                   # parallel branch; off for the NoMask floor condition
+  sequence_identity_embeddings: true
+
+burden:
+  subregions: [wt, tc, et, edema]     # WT>0 ; TC={1,3,4} ; ET={3,4} ; edema=2
+  normalize_by: brain_parenchyma      # NOT whole-slice pixel count
+  targets: [continuous_fraction, ordinal_grade]
+  laterality: affine_aware            # orientation-correct (BraTS is LPS); validated 96% vs reports
+
+train:
+  epochs: 3                           # program convention; re-validate val curves for this arch
+  precision: bf16
+  lr: 2.0e-4
+  lr_schedule: cosine
+  warmup_ratio: 0.03
+  per_device_batch_size: 1            # multi-slice x multi-seq is memory-heavy (see Phase 0)
+  gradient_accumulation: 8
+  gradient_checkpointing: true        # required for concat/all-token fusion; safe default
+  select_checkpoint_by: val_rougeL
+  conda_env: lesionspeak_clean
+
+compute:
+  gpus: [1]                           # single GPU per job (CUDA_VISIBLE_DEVICES=1); GPU0 fallback
+  dual_gpu_split_fallback: false      # vision on one GPU / LLM on other — only if single-GPU OOMs

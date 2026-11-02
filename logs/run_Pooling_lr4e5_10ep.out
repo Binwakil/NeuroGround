@@ -1,0 +1,145 @@
+You are using a model of type llava to instantiate a model of type llava_llama. This is not supported for all configurations of models and can yield errors.
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[build] Pooling (seed=777) ...
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+Loading checkpoint shards:  50%|█████     | 1/2 [00:22<00:22, 22.82s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:31<00:00, 14.33s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:31<00:00, 15.61s/it]
+[data] train=487 val=69 | lora=80.0M @ lr=0.0002 | fresh=46.7M @ lr=4e-05 (warmup 48/610 opt-steps = 8%)
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/torch/utils/checkpoint.py:61: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+  ep1 step 50/487 loss=3.207 fresh_lr=5.00e-06 (52s)
+  ep1 step 100/487 loss=2.809 fresh_lr=1.00e-05 (103s)
+  ep1 step 150/487 loss=2.585 fresh_lr=1.50e-05 (153s)
+  ep1 step 200/487 loss=2.427 fresh_lr=2.08e-05 (204s)
+  ep1 step 250/487 loss=2.311 fresh_lr=2.58e-05 (255s)
+  ep1 step 300/487 loss=2.213 fresh_lr=3.08e-05 (306s)
+  ep1 step 350/487 loss=2.143 fresh_lr=3.58e-05 (357s)
+  ep1 step 400/487 loss=2.089 fresh_lr=4.00e-05 (408s)
+  ep1 step 450/487 loss=2.041 fresh_lr=4.00e-05 (459s)
+[eval] ep1 generating on val ...
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[eval] ep1: ROUGE-L=28.96 BLEU-1=33.19 BERT-F1=70.78 MAE_mean=0.0829 gradeAcc=0.091
+[ckpt] saved epoch 1 -> checkpoints/phase1_Pooling_lr4e5_10ep_ep1
+[ckpt] new best val ROUGE-L=28.96 -> saved checkpoints/phase1_Pooling_lr4e5_10ep
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/torch/utils/checkpoint.py:61: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+  ep2 step 50/487 loss=1.598 fresh_lr=4.00e-05 (51s)
+  ep2 step 100/487 loss=1.596 fresh_lr=4.00e-05 (102s)
+  ep2 step 150/487 loss=1.624 fresh_lr=4.00e-05 (154s)
+  ep2 step 200/487 loss=1.609 fresh_lr=4.00e-05 (205s)
+  ep2 step 250/487 loss=1.605 fresh_lr=4.00e-05 (256s)
+  ep2 step 300/487 loss=1.602 fresh_lr=4.00e-05 (307s)
+  ep2 step 350/487 loss=1.602 fresh_lr=4.00e-05 (358s)
+  ep2 step 400/487 loss=1.604 fresh_lr=4.00e-05 (408s)
+  ep2 step 450/487 loss=1.599 fresh_lr=4.00e-05 (459s)
+[eval] ep2 generating on val ...
+[eval] ep2: ROUGE-L=31.53 BLEU-1=33.82 BERT-F1=70.66 MAE_mean=0.0656 gradeAcc=0.152
+[ckpt] saved epoch 2 -> checkpoints/phase1_Pooling_lr4e5_10ep_ep2
+[ckpt] new best val ROUGE-L=31.53 -> saved checkpoints/phase1_Pooling_lr4e5_10ep
+  ep3 step 50/487 loss=1.478 fresh_lr=4.00e-05 (51s)
+  ep3 step 100/487 loss=1.499 fresh_lr=4.00e-05 (103s)
+  ep3 step 150/487 loss=1.502 fresh_lr=4.00e-05 (153s)
+  ep3 step 200/487 loss=1.508 fresh_lr=4.00e-05 (204s)
+  ep3 step 250/487 loss=1.507 fresh_lr=4.00e-05 (255s)
+  ep3 step 300/487 loss=1.507 fresh_lr=4.00e-05 (306s)
+  ep3 step 350/487 loss=1.509 fresh_lr=4.00e-05 (357s)
+  ep3 step 400/487 loss=1.510 fresh_lr=4.00e-05 (408s)
+  ep3 step 450/487 loss=1.507 fresh_lr=4.00e-05 (459s)
+[eval] ep3 generating on val ...
+[eval] ep3: ROUGE-L=30.08 BLEU-1=34.61 BERT-F1=69.06 MAE_mean=0.0597 gradeAcc=0.185
+[ckpt] saved epoch 3 -> checkpoints/phase1_Pooling_lr4e5_10ep_ep3
+  ep4 step 50/487 loss=1.368 fresh_lr=4.00e-05 (51s)
+  ep4 step 100/487 loss=1.419 fresh_lr=4.00e-05 (102s)
+  ep4 step 150/487 loss=1.427 fresh_lr=4.00e-05 (153s)
+  ep4 step 200/487 loss=1.415 fresh_lr=4.00e-05 (204s)
+  ep4 step 250/487 loss=1.421 fresh_lr=4.00e-05 (256s)
+  ep4 step 300/487 loss=1.418 fresh_lr=4.00e-05 (306s)
+  ep4 step 350/487 loss=1.416 fresh_lr=4.00e-05 (358s)
+  ep4 step 400/487 loss=1.416 fresh_lr=4.00e-05 (408s)
+  ep4 step 450/487 loss=1.416 fresh_lr=4.00e-05 (459s)
+[eval] ep4 generating on val ...
+[eval] ep4: ROUGE-L=25.19 BLEU-1=31.1 BERT-F1=67.78 MAE_mean=0.0523 gradeAcc=0.225
+[ckpt] saved epoch 4 -> checkpoints/phase1_Pooling_lr4e5_10ep_ep4
+  ep5 step 50/487 loss=1.308 fresh_lr=4.00e-05 (51s)
+  ep5 step 100/487 loss=1.317 fresh_lr=4.00e-05 (102s)
+  ep5 step 150/487 loss=1.320 fresh_lr=4.00e-05 (153s)
+  ep5 step 200/487 loss=1.325 fresh_lr=4.00e-05 (204s)
+  ep5 step 250/487 loss=1.326 fresh_lr=4.00e-05 (255s)
+  ep5 step 300/487 loss=1.328 fresh_lr=4.00e-05 (306s)
+  ep5 step 350/487 loss=1.326 fresh_lr=4.00e-05 (357s)
+  ep5 step 400/487 loss=1.322 fresh_lr=4.00e-05 (408s)
+  ep5 step 450/487 loss=1.325 fresh_lr=4.00e-05 (459s)
+[eval] ep5 generating on val ...
+[eval] ep5: ROUGE-L=32.96 BLEU-1=34.47 BERT-F1=70.94 MAE_mean=0.0594 gradeAcc=0.181
+[ckpt] saved epoch 5 -> checkpoints/phase1_Pooling_lr4e5_10ep_ep5
+[ckpt] new best val ROUGE-L=32.96 -> saved checkpoints/phase1_Pooling_lr4e5_10ep
+  ep6 step 50/487 loss=1.207 fresh_lr=4.00e-05 (52s)
+  ep6 step 100/487 loss=1.218 fresh_lr=4.00e-05 (103s)
+  ep6 step 150/487 loss=1.214 fresh_lr=4.00e-05 (153s)
+  ep6 step 200/487 loss=1.212 fresh_lr=4.00e-05 (204s)
+  ep6 step 250/487 loss=1.211 fresh_lr=4.00e-05 (255s)
+  ep6 step 300/487 loss=1.208 fresh_lr=4.00e-05 (306s)
+  ep6 step 350/487 loss=1.200 fresh_lr=4.00e-05 (356s)
+  ep6 step 400/487 loss=1.195 fresh_lr=4.00e-05 (407s)
+  ep6 step 450/487 loss=1.202 fresh_lr=4.00e-05 (459s)
+[eval] ep6 generating on val ...
+[eval] ep6: ROUGE-L=31.02 BLEU-1=33.71 BERT-F1=70.92 MAE_mean=0.0649 gradeAcc=0.174
+[ckpt] saved epoch 6 -> checkpoints/phase1_Pooling_lr4e5_10ep_ep6
+  ep7 step 50/487 loss=1.093 fresh_lr=4.00e-05 (51s)
+  ep7 step 100/487 loss=1.060 fresh_lr=4.00e-05 (103s)
+  ep7 step 150/487 loss=1.058 fresh_lr=4.00e-05 (154s)
+  ep7 step 200/487 loss=1.073 fresh_lr=4.00e-05 (204s)
+  ep7 step 250/487 loss=1.069 fresh_lr=4.00e-05 (255s)
+  ep7 step 300/487 loss=1.069 fresh_lr=4.00e-05 (307s)
+  ep7 step 350/487 loss=1.075 fresh_lr=4.00e-05 (358s)
+  ep7 step 400/487 loss=1.078 fresh_lr=4.00e-05 (408s)
+  ep7 step 450/487 loss=1.082 fresh_lr=4.00e-05 (460s)
+[eval] ep7 generating on val ...
+[eval] ep7: ROUGE-L=29.37 BLEU-1=33.39 BERT-F1=69.61 MAE_mean=0.0654 gradeAcc=0.134
+[ckpt] saved epoch 7 -> checkpoints/phase1_Pooling_lr4e5_10ep_ep7
+  ep8 step 50/487 loss=1.068 fresh_lr=4.00e-05 (51s)
+  ep8 step 100/487 loss=1.010 fresh_lr=4.00e-05 (103s)
+  ep8 step 150/487 loss=0.995 fresh_lr=4.00e-05 (154s)
+  ep8 step 200/487 loss=0.983 fresh_lr=4.00e-05 (205s)
+  ep8 step 250/487 loss=0.989 fresh_lr=4.00e-05 (256s)
+  ep8 step 300/487 loss=0.991 fresh_lr=4.00e-05 (307s)
+  ep8 step 350/487 loss=0.989 fresh_lr=4.00e-05 (358s)
+  ep8 step 400/487 loss=0.991 fresh_lr=4.00e-05 (409s)
+  ep8 step 450/487 loss=0.994 fresh_lr=4.00e-05 (460s)
+[eval] ep8 generating on val ...
+[eval] ep8: ROUGE-L=35.71 BLEU-1=36.81 BERT-F1=72.63 MAE_mean=0.064 gradeAcc=0.181
+[ckpt] saved epoch 8 -> checkpoints/phase1_Pooling_lr4e5_10ep_ep8
+[ckpt] new best val ROUGE-L=35.71 -> saved checkpoints/phase1_Pooling_lr4e5_10ep
+  ep9 step 50/487 loss=0.992 fresh_lr=4.00e-05 (52s)
+  ep9 step 100/487 loss=0.939 fresh_lr=4.00e-05 (102s)
+  ep9 step 150/487 loss=0.934 fresh_lr=4.00e-05 (153s)
+  ep9 step 200/487 loss=0.940 fresh_lr=4.00e-05 (204s)
+  ep9 step 250/487 loss=0.933 fresh_lr=4.00e-05 (256s)
+  ep9 step 300/487 loss=0.933 fresh_lr=4.00e-05 (306s)
+  ep9 step 350/487 loss=0.931 fresh_lr=4.00e-05 (357s)
+  ep9 step 400/487 loss=0.928 fresh_lr=4.00e-05 (408s)
+  ep9 step 450/487 loss=0.932 fresh_lr=4.00e-05 (459s)
+[eval] ep9 generating on val ...
+[eval] ep9: ROUGE-L=32.46 BLEU-1=33.65 BERT-F1=70.83 MAE_mean=0.0615 gradeAcc=0.207
+[ckpt] saved epoch 9 -> checkpoints/phase1_Pooling_lr4e5_10ep_ep9
+  ep10 step 50/487 loss=0.863 fresh_lr=4.00e-05 (52s)
+  ep10 step 100/487 loss=0.851 fresh_lr=4.00e-05 (103s)
+  ep10 step 150/487 loss=0.859 fresh_lr=4.00e-05 (154s)
+  ep10 step 200/487 loss=0.858 fresh_lr=4.00e-05 (205s)
+  ep10 step 250/487 loss=0.862 fresh_lr=4.00e-05 (256s)
+  ep10 step 300/487 loss=0.861 fresh_lr=4.00e-05 (307s)
+  ep10 step 350/487 loss=0.863 fresh_lr=4.00e-05 (358s)
+  ep10 step 400/487 loss=0.871 fresh_lr=4.00e-05 (409s)
+  ep10 step 450/487 loss=0.881 fresh_lr=4.00e-05 (460s)
+[eval] ep10 generating on val ...
+[eval] ep10: ROUGE-L=39.01 BLEU-1=38.44 BERT-F1=74.04 MAE_mean=0.0595 gradeAcc=0.239
+[ckpt] saved epoch 10 -> checkpoints/phase1_Pooling_lr4e5_10ep_ep10
+[ckpt] new best val ROUGE-L=39.01 -> saved checkpoints/phase1_Pooling_lr4e5_10ep
+
+[done] Pooling: best val ROUGE-L=39.01 @ epoch 10 | ckpt checkpoints/phase1_Pooling_lr4e5_10ep (per-epoch: checkpoints/phase1_Pooling_lr4e5_10ep_ep1..10)

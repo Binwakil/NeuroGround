@@ -1,0 +1,26 @@
+{
+  "condition": "Pooling",
+  "batch": 1,
+  "n_slices": 3,
+  "trainable_M": 126.7,
+  "steps": 3,
+  "peak_vram_gb_with_optimizer": 15.54,
+  "verdict": "GO",
+  "losses": [
+    {
+      "report": 2.7197558879852295,
+      "burden": 2.6572723388671875,
+      "total": 4.048392295837402
+    },
+    {
+      "report": 1.9031496047973633,
+      "burden": 1.330930471420288,
+      "total": 2.568614959716797
+    },
+    {
+      "report": 1.6777682304382324,
+      "burden": 1.3216280937194824,
+      "total": 2.3385822772979736
+    }
+  ]
+}

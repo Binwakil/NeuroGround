@@ -1,0 +1,55 @@
+{
+  "condition": "NoMask",
+  "args": {
+    "condition": "NoMask",
+    "epochs": 3,
+    "lora_lr": 0.0002,
+    "fresh_lr": 8e-05,
+    "warmup_ratio": 0.08,
+    "batch": 1,
+    "grad_accum": 8,
+    "n_slices": 3,
+    "burden_weight": 0.5,
+    "val_limit": null,
+    "out": "checkpoints/phase1_NoMask_lr8e5"
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "n": 69,
+      "BLEU-1": 30.34,
+      "BLEU-4": 3.53,
+      "ROUGE-L": 28.41,
+      "BERTScore-F1": 70.45,
+      "train_loss": 0.937,
+      "epoch_time_s": 749.0,
+      "fresh_lr_at_epoch_end": 8e-05
+    },
+    {
+      "epoch": 2,
+      "n": 69,
+      "BLEU-1": 29.56,
+      "BLEU-4": 4.72,
+      "ROUGE-L": 29.83,
+      "BERTScore-F1": 69.22,
+      "train_loss": 0.6467,
+      "epoch_time_s": 866.0,
+      "fresh_lr_at_epoch_end": 8e-05
+    },
+    {
+      "epoch": 3,
+      "n": 69,
+      "BLEU-1": 31.75,
+      "BLEU-4": 4.84,
+      "ROUGE-L": 29.22,
+      "BERTScore-F1": 69.3,
+      "train_loss": 0.5722,
+      "epoch_time_s": 792.0,
+      "fresh_lr_at_epoch_end": 8e-05
+    }
+  ],
+  "best": {
+    "epoch": 2,
+    "val_rougeL": 29.83
+  }
+}

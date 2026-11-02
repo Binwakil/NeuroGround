@@ -1,0 +1,19 @@
+{
+  "subject": "BraTS-GLI-00291-000",
+  "n_slices": 3,
+  "results": [
+    {
+      "n_slices": 3,
+      "fusion": "pool",
+      "n_visual_tokens": 576,
+      "seq_len": 619,
+      "peak_vram_gb": 16.99,
+      "status": "OK"
+    },
+    {
+      "fusion": "concat",
+      "status": "OOM",
+      "peak_vram_gb": ">24"
+    }
+  ]
+}

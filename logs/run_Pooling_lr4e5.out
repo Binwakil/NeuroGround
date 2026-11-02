@@ -1,0 +1,58 @@
+You are using a model of type llava to instantiate a model of type llava_llama. This is not supported for all configurations of models and can yield errors.
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[build] Pooling ...
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.76s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.09s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.19s/it]
+[data] train=487 val=69 | lora=80.0M @ lr=0.0002 | fresh=46.7M @ lr=4e-05 (warmup 14/183 opt-steps = 8%)
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/torch/utils/checkpoint.py:61: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+  ep1 step 50/487 loss=3.254 fresh_lr=1.71e-05 (51s)
+  ep1 step 100/487 loss=2.736 fresh_lr=3.43e-05 (102s)
+  ep1 step 150/487 loss=2.487 fresh_lr=4.00e-05 (152s)
+  ep1 step 200/487 loss=2.326 fresh_lr=4.00e-05 (203s)
+  ep1 step 250/487 loss=2.225 fresh_lr=4.00e-05 (255s)
+  ep1 step 300/487 loss=2.153 fresh_lr=4.00e-05 (305s)
+  ep1 step 350/487 loss=2.089 fresh_lr=4.00e-05 (356s)
+  ep1 step 400/487 loss=2.047 fresh_lr=4.00e-05 (407s)
+  ep1 step 450/487 loss=2.002 fresh_lr=4.00e-05 (457s)
+[eval] ep1 generating on val ...
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[eval] ep1: ROUGE-L=30.02 BLEU-1=30.98 BERT-F1=69.75 MAE_mean=0.1139 gradeAcc=0.091
+[ckpt] saved epoch 1 -> checkpoints/phase1_Pooling_lr4e5_ep1
+[ckpt] new best val ROUGE-L=30.02 -> saved checkpoints/phase1_Pooling_lr4e5
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/torch/utils/checkpoint.py:61: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+  ep2 step 50/487 loss=1.565 fresh_lr=4.00e-05 (52s)
+  ep2 step 100/487 loss=1.585 fresh_lr=4.00e-05 (102s)
+  ep2 step 150/487 loss=1.591 fresh_lr=4.00e-05 (153s)
+  ep2 step 200/487 loss=1.608 fresh_lr=4.00e-05 (204s)
+  ep2 step 250/487 loss=1.608 fresh_lr=4.00e-05 (256s)
+  ep2 step 300/487 loss=1.601 fresh_lr=4.00e-05 (306s)
+  ep2 step 350/487 loss=1.602 fresh_lr=4.00e-05 (357s)
+  ep2 step 400/487 loss=1.603 fresh_lr=4.00e-05 (407s)
+  ep2 step 450/487 loss=1.606 fresh_lr=4.00e-05 (459s)
+[eval] ep2 generating on val ...
+[eval] ep2: ROUGE-L=33.74 BLEU-1=36.86 BERT-F1=72.16 MAE_mean=0.0844 gradeAcc=0.091
+[ckpt] saved epoch 2 -> checkpoints/phase1_Pooling_lr4e5_ep2
+[ckpt] new best val ROUGE-L=33.74 -> saved checkpoints/phase1_Pooling_lr4e5
+  ep3 step 50/487 loss=1.516 fresh_lr=4.00e-05 (51s)
+  ep3 step 100/487 loss=1.511 fresh_lr=4.00e-05 (102s)
+  ep3 step 150/487 loss=1.506 fresh_lr=4.00e-05 (152s)
+  ep3 step 200/487 loss=1.511 fresh_lr=4.00e-05 (203s)
+  ep3 step 250/487 loss=1.513 fresh_lr=4.00e-05 (254s)
+  ep3 step 300/487 loss=1.513 fresh_lr=4.00e-05 (305s)
+  ep3 step 350/487 loss=1.511 fresh_lr=4.00e-05 (356s)
+  ep3 step 400/487 loss=1.508 fresh_lr=4.00e-05 (408s)
+  ep3 step 450/487 loss=1.513 fresh_lr=4.00e-05 (459s)
+[eval] ep3 generating on val ...
+[eval] ep3: ROUGE-L=31.37 BLEU-1=33.0 BERT-F1=70.44 MAE_mean=0.0727 gradeAcc=0.091
+[ckpt] saved epoch 3 -> checkpoints/phase1_Pooling_lr4e5_ep3
+
+[done] Pooling: best val ROUGE-L=33.74 @ epoch 2 | ckpt checkpoints/phase1_Pooling_lr4e5 (per-epoch: checkpoints/phase1_Pooling_lr4e5_ep1..3)

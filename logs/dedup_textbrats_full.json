@@ -1,0 +1,15 @@
+{
+ "total_overlap_full_braTS2021": 360,
+ "overlap_with_our_pool": 62,
+ "not_in_braTS2021": [
+  "BraTS20_Training_270",
+  "BraTS20_Training_156",
+  "BraTS20_Training_150",
+  "BraTS20_Training_154",
+  "BraTS20_Training_155",
+  "BraTS20_Training_151",
+  "BraTS20_Training_153",
+  "BraTS20_Training_157",
+  "BraTS20_Training_152"
+ ]
+}

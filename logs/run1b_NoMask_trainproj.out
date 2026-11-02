@@ -1,0 +1,55 @@
+You are using a model of type llava to instantiate a model of type llava_llama. This is not supported for all configurations of models and can yield errors.
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[build] NoMask ...
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.77s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.09s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.20s/it]
+[data] train=487 val=69 | trainable=105.7M
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/torch/utils/checkpoint.py:61: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+  ep1 step 50/487 loss=2.079 (45s)
+  ep1 step 100/487 loss=1.603 (89s)
+  ep1 step 150/487 loss=1.378 (134s)
+  ep1 step 200/487 loss=1.257 (179s)
+  ep1 step 250/487 loss=1.160 (224s)
+  ep1 step 300/487 loss=1.096 (269s)
+  ep1 step 350/487 loss=1.049 (314s)
+  ep1 step 400/487 loss=1.009 (358s)
+  ep1 step 450/487 loss=0.981 (403s)
+[eval] ep1 generating on val ...
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[eval] ep1: ROUGE-L=31.36 BLEU-1=32.43 BERT-F1=70.43 MAE_mean=None gradeAcc=None
+[ckpt] new best val ROUGE-L=31.36 -> saved checkpoints/phase1_NoMask_trainproj
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+/home/awakili/miniconda3/envs/lesionspeak_clean/lib/python3.10/site-packages/torch/utils/checkpoint.py:61: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+  ep2 step 50/487 loss=0.640 (46s)
+  ep2 step 100/487 loss=0.638 (91s)
+  ep2 step 150/487 loss=0.656 (136s)
+  ep2 step 200/487 loss=0.653 (181s)
+  ep2 step 250/487 loss=0.644 (226s)
+  ep2 step 300/487 loss=0.646 (271s)
+  ep2 step 350/487 loss=0.649 (316s)
+  ep2 step 400/487 loss=0.648 (361s)
+  ep2 step 450/487 loss=0.649 (406s)
+[eval] ep2 generating on val ...
+[eval] ep2: ROUGE-L=31.63 BLEU-1=32.34 BERT-F1=70.8 MAE_mean=None gradeAcc=None
+[ckpt] new best val ROUGE-L=31.63 -> saved checkpoints/phase1_NoMask_trainproj
+  ep3 step 50/487 loss=0.581 (46s)
+  ep3 step 100/487 loss=0.591 (90s)
+  ep3 step 150/487 loss=0.588 (135s)
+  ep3 step 200/487 loss=0.581 (180s)
+  ep3 step 250/487 loss=0.577 (225s)
+  ep3 step 300/487 loss=0.573 (271s)
+  ep3 step 350/487 loss=0.572 (315s)
+  ep3 step 400/487 loss=0.574 (360s)
+  ep3 step 450/487 loss=0.576 (405s)
+[eval] ep3 generating on val ...
+[eval] ep3: ROUGE-L=30.76 BLEU-1=33.75 BERT-F1=69.89 MAE_mean=None gradeAcc=None
+
+[done] NoMask: best val ROUGE-L=31.63 @ epoch 2 | ckpt checkpoints/phase1_NoMask_trainproj
